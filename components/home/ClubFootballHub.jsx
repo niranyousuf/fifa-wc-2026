@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Award, Calendar, Globe2, Trophy, Tv } from "lucide-react";
 import { ClubBadge } from "@/components/home/ClubBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Pagination } from "@/components/ui/Pagination";
 import {
   LocalKickoffDate,
   LocalKickoffTime,
@@ -227,6 +228,7 @@ export function ClubFootballHub({
 
             {activeTab === "fixtures" && (
               <ClubFixturesGrid
+                key={`${activeComp.id}-fixtures`}
                 compId={activeComp.id}
                 fixtures={upcomingFixtures}
                 emptyMessage={`No upcoming fixtures cached for ${activeComp.name} yet.`}
@@ -235,8 +237,9 @@ export function ClubFootballHub({
 
             {activeTab === "results" && (
               <ClubFixturesGrid
+                key={`${activeComp.id}-results`}
                 compId={activeComp.id}
-                fixtures={finishedFixtures.slice(0, 30)}
+                fixtures={finishedFixtures}
                 emptyMessage={`No finished results cached for ${activeComp.name} yet.`}
               />
             )}
@@ -341,7 +344,17 @@ function CompetitionPill({ comp, active, onSelect }) {
   );
 }
 
+const PAGE_SIZE = 12;
+
 function ClubFixturesGrid({ compId, fixtures, emptyMessage }) {
+  const [page, setPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(fixtures.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+
+  useEffect(() => {
+    setPage(1);
+  }, [compId, fixtures.length]);
+
   if (!fixtures.length) {
     return (
       <div className="rounded-xl border border-dashed border-[hsl(var(--border))] p-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
@@ -350,9 +363,15 @@ function ClubFixturesGrid({ compId, fixtures, emptyMessage }) {
     );
   }
 
+  const pageItems = fixtures.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE,
+  );
+
   return (
-    <div className="grid gap-3 md:grid-cols-2">
-      {fixtures.slice(0, 24).map((fixture, idx) => {
+    <div className="space-y-4">
+      <div className="grid gap-3 md:grid-cols-2">
+        {pageItems.map((fixture, idx) => {
         const finished = fixture.fixture?.status?.short === "FT";
         const isLive = fixture.fixture?.status?.short === "LIVE";
         const kickoff = fixture.fixture?.date;
@@ -416,7 +435,14 @@ function ClubFixturesGrid({ compId, fixtures, emptyMessage }) {
             </div>
           </Link>
         );
-      })}
+        })}
+      </div>
+      <Pagination
+        page={safePage}
+        totalItems={fixtures.length}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPage}
+      />
     </div>
   );
 }

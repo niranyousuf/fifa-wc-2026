@@ -1,16 +1,26 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Trophy } from "lucide-react";
 import { ClubBadge } from "@/components/home/ClubBadge";
 import { LocalKickoffDate, LocalKickoffTime } from "@/components/LocalKickoffDateTime";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Pagination } from "@/components/ui/Pagination";
 import { cn } from "@/lib/utils";
+
+const TEAM_MATCH_PAGE_SIZE = 10;
 
 export function ClubTeamProfileClient({ profile }) {
   const [compFilter, setCompFilter] = useState("all");
+  const [upcomingPage, setUpcomingPage] = useState(1);
+  const [resultsPage, setResultsPage] = useState(1);
+
+  useEffect(() => {
+    setUpcomingPage(1);
+    setResultsPage(1);
+  }, [compFilter]);
 
   const filteredUpcoming = useMemo(() => {
     if (compFilter === "all") return profile.upcoming;
@@ -138,14 +148,27 @@ export function ClubTeamProfileClient({ profile }) {
               Upcoming Fixtures ({filteredUpcoming.length})
             </h3>
             {filteredUpcoming.length ? (
-              <div className="grid gap-3 md:grid-cols-2">
-                {filteredUpcoming.slice(0, 12).map(({ comp, fixture }, i) => (
-                  <MatchRowCard
-                    key={fixture.fixture?.id ?? i}
-                    comp={comp}
-                    fixture={fixture}
-                  />
-                ))}
+              <div className="space-y-3">
+                <div className="grid gap-3 md:grid-cols-2">
+                  {filteredUpcoming
+                    .slice(
+                      (upcomingPage - 1) * TEAM_MATCH_PAGE_SIZE,
+                      upcomingPage * TEAM_MATCH_PAGE_SIZE,
+                    )
+                    .map(({ comp, fixture }, i) => (
+                      <MatchRowCard
+                        key={fixture.fixture?.id ?? i}
+                        comp={comp}
+                        fixture={fixture}
+                      />
+                    ))}
+                </div>
+                <Pagination
+                  page={upcomingPage}
+                  totalItems={filteredUpcoming.length}
+                  pageSize={TEAM_MATCH_PAGE_SIZE}
+                  onPageChange={setUpcomingPage}
+                />
               </div>
             ) : (
               <p className="rounded-xl border border-dashed border-[hsl(var(--border))] p-5 text-center text-sm text-[hsl(var(--muted-foreground))]">
@@ -159,14 +182,27 @@ export function ClubTeamProfileClient({ profile }) {
               Recent Results ({filteredResults.length})
             </h3>
             {filteredResults.length ? (
-              <div className="grid gap-3 md:grid-cols-2">
-                {filteredResults.slice(0, 20).map(({ comp, fixture }, i) => (
-                  <MatchRowCard
-                    key={fixture.fixture?.id ?? i}
-                    comp={comp}
-                    fixture={fixture}
-                  />
-                ))}
+              <div className="space-y-3">
+                <div className="grid gap-3 md:grid-cols-2">
+                  {filteredResults
+                    .slice(
+                      (resultsPage - 1) * TEAM_MATCH_PAGE_SIZE,
+                      resultsPage * TEAM_MATCH_PAGE_SIZE,
+                    )
+                    .map(({ comp, fixture }, i) => (
+                      <MatchRowCard
+                        key={fixture.fixture?.id ?? i}
+                        comp={comp}
+                        fixture={fixture}
+                      />
+                    ))}
+                </div>
+                <Pagination
+                  page={resultsPage}
+                  totalItems={filteredResults.length}
+                  pageSize={TEAM_MATCH_PAGE_SIZE}
+                  onPageChange={setResultsPage}
+                />
               </div>
             ) : (
               <p className="rounded-xl border border-dashed border-[hsl(var(--border))] p-5 text-center text-sm text-[hsl(var(--muted-foreground))]">
