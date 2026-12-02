@@ -1,4 +1,4 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
@@ -21,6 +21,12 @@ const displayFont = Playfair_Display({
 const bodyFont = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const poppinsFont = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-poppins",
 });
 
 export const metadata = {
@@ -58,7 +64,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${displayFont.variable} ${bodyFont.variable}`}
+        className={`${displayFont.variable} ${bodyFont.variable} ${poppinsFont.variable}`}
         suppressHydrationWarning
       >
         <Providers>

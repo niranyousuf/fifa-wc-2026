@@ -42,6 +42,18 @@
     @apply font-display font-semibold;
   }
 
+  h3,
+  h4,
+  :is(h1, h2, h3, h4, .font-display):is(.text-xs, .text-sm, .text-base, .text-lg, .text-xl) {
+    font-family: var(--font-poppins), var(--font-sans), sans-serif;
+  }
+
+  @media (min-width: 640px) {
+    :is(h1, h2, h3, h4, .font-display):is(.sm\:text-2xl, .sm\:text-3xl, .sm\:text-4xl, .sm\:text-5xl) {
+      font-family: var(--font-display), serif;
+    }
+  }
+
   .font-display {
     font-weight: 600;
   }
