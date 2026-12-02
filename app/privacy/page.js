@@ -6,9 +6,9 @@ import {
 } from "@/lib/siteBrowserStorage";
 
 export const metadata = {
-  title: "Privacy Policy | FIFA World Cup 2026",
+  title: "Privacy Policy | Football Fiver",
   description:
-    "How this site uses browser storage, third-party data, and how you can delete your local data.",
+    "How Football Fiver uses browser storage, third-party football APIs & news feeds, and how you can delete your local data.",
 };
 
 function Section({ title, children, id }) {
@@ -26,7 +26,7 @@ function Section({ title, children, id }) {
 }
 
 export default function PrivacyPage() {
-  const effectiveDate = "29 May 2026";
+  const effectiveDate = "2 December 2026";
 
   return (
     <div className="space-y-8">
@@ -39,7 +39,8 @@ export default function PrivacyPage() {
         </h1>
         <p className="max-w-3xl text-[hsl(var(--muted-foreground))]">
           Effective date: {effectiveDate}. This policy explains what happens
-          when you use the FIFA World Cup 2026 fan hub at this website.
+          when you use <strong>Football Fiver</strong> (club football &amp; FIFA
+          World Cup 2026 hub).
         </p>
         <p className="text-sm text-[hsl(var(--muted-foreground))]">
           <a href="#delete-your-data" className="font-medium text-[hsl(var(--accent))]">
@@ -156,19 +157,21 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="Server-side data">
-        <h3>Tournament data from third parties</h3>
+        <h3>Football data &amp; news from third parties</h3>
         <p>
-          Fixtures, standings, and team information are fetched from the{" "}
+          Fixtures, standings, club logos, and daily football news are fetched
+          from{" "}
           <a
             href="https://api.zafronix.com/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Zafronix World Cup API
-          </a>{" "}
-          from our servers. Those requests may include your IP address and are
-          subject to the API provider’s policies. Responses may be cached on
-          disk to reduce API usage.
+            Zafronix Football APIs
+          </a>
+          , ESPN&apos;s public soccer feeds, and public RSS feeds (BBC Sport and
+          Sky Sports) from our servers. Responses are cached for up to 12 hours
+          to reduce upstream requests. External news links open on their
+          respective publisher sites, which have their own privacy policies.
         </p>
       </Section>
 

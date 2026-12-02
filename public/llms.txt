@@ -1,0 +1,17 @@
+# Football Fiver
+
+> Live club football hub covering Europe's Top 5 Leagues, Domestic Cups, UEFA Champions League, Europa League, Conference League, daily football news, and the FIFA World Cup 2026 archive.
+
+URL: https://footballfiver.vercel.app
+
+## Core Pages
+- `/` — Home hub: Breaking football news slider, date-sorted upcoming matches across all 13 competitions, and daily football news from ESPN FC, BBC Sport, and Sky Sports.
+- `/tournaments` — Overview cards with Top 5 standings snapshots for every league and UEFA competition.
+- `/teams` — Searchable directory of Clubs (Top 5 Leagues, Domestic Cups, UEFA) and Countries (FIFA World Cup 2026 squads).
+- `/favorites` — Personalized feed for starred clubs and national teams.
+- `/hub` — Archived FIFA World Cup 2026 hub (group standings, results, knockout bracket, and tournament simulator).
+
+## Competitions Covered
+- UEFA: `/competition/ucl` (Champions League), `/competition/uel` (Europa League), `/competition/uecl` (Conference League)
+- Top 5 Leagues: `/competition/epl` (Premier League), `/competition/laliga` (LaLiga), `/competition/seriea` (Serie A), `/competition/bundesliga` (Bundesliga), `/competition/ligue1` (Ligue 1)
+- Domestic Cups: `/competition/facup` (FA Cup), `/competition/eflcup` (Carabao Cup), `/competition/copadelrey` (Copa del Rey), `/competition/coppaitalia` (Coppa Italia), `/competition/dfbpokal` (DFB-Pokal), `/competition/coupedefrance` (Coupe de France)

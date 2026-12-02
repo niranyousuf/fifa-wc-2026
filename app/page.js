@@ -24,15 +24,15 @@ export default async function HomePage() {
     <div className="space-y-8">
       <BreakingNewsSlider articles={news} />
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start xl:grid-cols-[minmax(0,1fr)_400px]">
-        <div className="min-w-0">
+      <div className="grid gap-8 lg:grid-cols-3 lg:items-start">
+        <div className="min-w-0 lg:col-span-1">
           <ClubFootballHub
             competitions={competitions}
             activeTournament={activeTournament}
             anyRateLimited={anyRateLimited}
           />
         </div>
-        <div className="lg:sticky lg:top-24">
+        <div className="min-w-0 lg:col-span-2 lg:sticky lg:top-24">
           <DailySportsNews articles={news} variant="sidebar" />
         </div>
       </div>

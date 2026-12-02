@@ -17,9 +17,9 @@ const DEVELOPER_SOCIAL_LINKS = [
 ];
 
 export const metadata = {
-  title: "About | FIFA World Cup 2026",
+  title: "About | Football Fiver",
   description:
-    "What this site offers, how the tournament prediction simulator works, credits, and data sources for the WC 2026 hub.",
+    "What Football Fiver offers: Europe's Top 5 Leagues, Domestic Cups, UEFA competitions, daily football news, and the FIFA World Cup 2026 archive.",
 };
 
 function Section({ title, children, className = "", contentClassName = "" }) {
@@ -43,12 +43,13 @@ export default function AboutPage() {
       <header className="space-y-4">
         <p className="text-sm uppercase tracking-[0.2em] text-wc-accent">About</p>
         <h1 className="font-display text-3xl tracking-wide sm:text-4xl md:text-5xl">
-          FIFA World Cup 2026 hub
+          Football Fiver — Club &amp; World Cup Hub
         </h1>
         <p className="max-w-3xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
-          A fan-built site to follow the tournament — live-style fixtures, standings,
-          teams, and knockouts from real API data — plus a separate prediction
-          simulator to play out your own bracket. Not affiliated with FIFA.
+          A fan-built football hub covering Europe&apos;s Top 5 Leagues, Domestic
+          Cups, UEFA competitions, daily football news, and the archived FIFA World
+          Cup 2026 hub &amp; prediction simulator. Not affiliated with FIFA, UEFA,
+          or any league.
         </p>
         <Link
           href="/"
@@ -70,41 +71,49 @@ export default function AboutPage() {
             <Link href="/">
               <strong>Home</strong>
             </Link>{" "}
-            — Hero slider (promo + upcoming favorite / high-voltage matches), match
-            feed with stage filters, sidebar countdowns for starred teams, and quick
-            links into the hub.
+            — Breaking football news slider, date-sorted upcoming matches across all
+            14 competitions (with pagination), and a 2-column daily football news
+            feed from ESPN FC, BBC Sport, and Sky Sports.
           </li>
           <li>
-            <Link href="/favorites">
-              <strong>Favorites</strong>
+            <Link href="/tournaments">
+              <strong>Tournaments</strong>
             </Link>{" "}
-            — Star nations in the navbar search; see only their fixtures, results, and
-            kickoff countdowns in one place (stored in your browser).
-          </li>
-          <li>
-            <Link href="/hub">
-              <strong>Hub</strong>
-            </Link>{" "}
-            — Full tournament view: all 12 group tables, calendar of fixtures, finished
-            results, and the knockout bracket (Round of 32 through Final).
+            — Overview cards with Top 5 standings snapshots for UEFA Champions
+            League, Europa League, Conference League, Top 5 European Leagues, and
+            6 Domestic Cups (FA Cup, Carabao Cup, Copa del Rey, Coppa Italia,
+            DFB-Pokal, Coupe de France); click any card for its full page.
           </li>
           <li>
             <Link href="/teams">
               <strong>Teams</strong>
             </Link>{" "}
-            — Every qualified nation, searchable and sorted by FIFA ranking snapshot;
-            open a team for squad list and player photos where available.
+            — Tabbed directory for <strong>Clubs</strong> (interconnected
+            SofaScore-style club profiles showing standings, upcoming matches, and
+            results across all competitions) and <strong>Countries</strong> (WC
+            2026 squads).
           </li>
           <li>
-            <strong>Match detail</strong> — Open any fixture for scoreline, events
-            timeline, and match statistics (from the API when the match has been played).
-          </li>
-          <li>
-            <Link href="/simulator">
-              <strong>Tournament prediction simulator</strong>
+            <Link href="/favorites">
+              <strong>Favorites</strong>
             </Link>{" "}
-            — Your own scores for every group game and knockout tie; see predicted
-            standings, qualifiers, and champion (details below).
+            — Star clubs or national teams to track their upcoming matches and
+            results in one place (stored locally in your browser).
+          </li>
+          <li>
+            <strong>Match detail</strong> — Open any club or World Cup fixture for
+            scoreline, venue, events timeline, and match statistics.
+          </li>
+          <li>
+            <Link href="/hub">
+              <strong>WC 2026 Archive</strong>
+            </Link>{" "}
+            &amp;{" "}
+            <Link href="/simulator">
+              <strong>Simulator</strong>
+            </Link>{" "}
+            — Preserved FIFA World Cup 2026 group standings, results, knockout
+            bracket, and interactive prediction simulator.
           </li>
         </ul>
         <h3>Match times &amp; countdowns</h3>
@@ -234,7 +243,8 @@ export default function AboutPage() {
             <div>
               <dt className="font-medium text-[hsl(var(--foreground))]">Typography</dt>
               <dd>
-                Playfair Display &amp; Inter via{" "}
+                Playfair Display (headings 24px+), Poppins (compact headings), &amp;
+                Inter (body) via{" "}
                 <a
                   href="https://fonts.google.com/"
                   target="_blank"
@@ -247,7 +257,7 @@ export default function AboutPage() {
             <div>
               <dt className="font-medium text-[hsl(var(--foreground))]">Caching</dt>
               <dd>
-                ISR and on-disk API cache (<code className="text-xs">data/api-cache/</code>
+                12-hour ISR and on-disk API cache (<code className="text-xs">data/api-cache/</code>
                 ) to stay within API limits; warm with{" "}
                 <code className="text-xs">npm run cache:warm</code>
               </dd>
@@ -264,17 +274,24 @@ export default function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Zafronix World Cup API
+                  Zafronix Football APIs
                 </a>
               </strong>{" "}
-              — Fixtures, standings, team rosters, match events and statistics, knockout
-              bracket. Requires an API key in <code className="text-xs">.env.local</code>
-              .
+              — Top 5 league tables, season results, and World Cup 2026 archive.
+            </li>
+            <li>
+              <strong>ESPN Public Soccer Feeds</strong> — Upcoming fixtures, league
+              &amp; club logos, domestic cups, UEFA league-phase standings, match
+              stats/events, and football news.
+            </li>
+            <li>
+              <strong>BBC Sport &amp; Sky Sports RSS</strong> — Daily football news
+              headlines and summaries.
             </li>
             <li>
               <strong>Local FIFA ranking snapshot</strong> —{" "}
-              <code className="text-xs">data/fifa-rankings.json</code> for high-voltage
-              and team ordering (manual update; not live FIFA data).
+              <code className="text-xs">data/fifa-rankings.json</code> for WC 2026
+              team ordering.
             </li>
           </ul>
           <p className="text-sm">

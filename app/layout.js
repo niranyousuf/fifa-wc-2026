@@ -8,9 +8,9 @@ import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();
-const siteTitle = "FIFA World Cup 2026 Hub";
+const siteTitle = "Football Fiver — Top 5 Leagues, UEFA, News & WC 2026 Hub";
 const siteDescription =
-  "Follow WC 2026 — fixtures, group standings, teams, knockout bracket, favorites, and a tournament prediction simulator.";
+  "Follow Europe's Top 5 Leagues, Domestic Cups, UEFA Champions League, Europa League, Conference League, daily football news, and the FIFA World Cup 2026 archive.";
 
 const displayFont = Playfair_Display({
   subsets: ["latin"],
@@ -33,14 +33,41 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: `%s | FIFA World Cup 2026`,
+    template: `%s | Football Fiver`,
   },
   description: siteDescription,
+  keywords: [
+    "Football Fiver",
+    "Premier League",
+    "LaLiga",
+    "Serie A",
+    "Bundesliga",
+    "Ligue 1",
+    "UEFA Champions League",
+    "Europa League",
+    "FA Cup",
+    "Copa del Rey",
+    "Football News",
+    "FIFA World Cup 2026",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: siteTitle,
+    siteName: "Football Fiver",
     title: siteTitle,
     description: siteDescription,
     images: [
@@ -48,7 +75,7 @@ export const metadata = {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "FIFA World Cup 2026 Hub — fixtures, standings, and knockout bracket",
+        alt: "Football Fiver — Top 5 Leagues, UEFA, Daily News & WC 2026 Hub",
       },
     ],
   },
@@ -60,6 +87,20 @@ export const metadata = {
   },
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Football Fiver",
+  url: siteUrl,
+  description: siteDescription,
+  publisher: {
+    "@type": "Organization",
+    name: "Football Fiver",
+    url: siteUrl,
+    logo: `${siteUrl}/football-icon.png`,
+  },
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -67,6 +108,10 @@ export default function RootLayout({ children }) {
         className={`${displayFont.variable} ${bodyFont.variable} ${poppinsFont.variable}`}
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         <Providers>
           <Navbar />
           <main className="mx-auto min-h-[calc(100dvh-12rem)] w-full max-w-content px-4 py-6 sm:py-8">

@@ -17,6 +17,16 @@ import {
   listUpcomingMatches,
 } from "@/lib/utils";
 
+function normClub(name = "") {
+  return decodeURIComponent(String(name))
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\b(fc|cf|afc|sc|ac|as|ss|us|cd|ud|rc|sv|vfb|vfl|rb|tsg|bsc|fsv|ssc)\b/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 export function FavoritesPageClient({
   fixtures = [],
   teams = [],
@@ -27,21 +37,34 @@ export function FavoritesPageClient({
 
   const favoriteClubs = useMemo(() => {
     if (!favoriteClubIds.length) return [];
-    const set = new Set(favoriteClubIds);
-    return clubs.filter((c) => set.has(c.slug));
+    const bySlug = new Map(clubs.map((c) => [c.slug, c]));
+    const byNorm = new Map(clubs.map((c) => [normClub(c.name), c]));
+
+    return favoriteClubIds.map((slug) => {
+      const matched =
+        bySlug.get(slug) ?? byNorm.get(normClub(slug));
+      if (matched) return matched;
+      const decoded = decodeURIComponent(String(slug));
+      return {
+        name: decoded,
+        slug,
+        logo: null,
+        competitions: [],
+      };
+    });
   }, [clubs, favoriteClubIds]);
 
   const favoriteClubMatches = useMemo(() => {
     if (!favoriteClubs.length) return { upcoming: [], results: [] };
-    const clubNames = new Set(favoriteClubs.map((c) => c.name.toLowerCase()));
+    const clubKeys = new Set(favoriteClubs.map((c) => normClub(c.name)));
     const upcoming = [];
     const results = [];
 
     for (const comp of competitions) {
       for (const f of comp.fixtures ?? []) {
-        const h = f.teams?.home?.name?.toLowerCase() ?? "";
-        const a = f.teams?.away?.name?.toLowerCase() ?? "";
-        if (!clubNames.has(h) && !clubNames.has(a)) continue;
+        const h = normClub(f.teams?.home?.name);
+        const a = normClub(f.teams?.away?.name);
+        if (!clubKeys.has(h) && !clubKeys.has(a)) continue;
 
         if (f.fixture?.status?.short === "FT") {
           results.push({ comp, fixture: f });

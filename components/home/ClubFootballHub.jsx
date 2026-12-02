@@ -218,17 +218,19 @@ function CompetitionLinkPill({ comp }) {
   return (
     <Link
       href={`/competition/${comp.id}`}
-      className="group inline-flex items-center gap-2 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-1.5 text-xs font-medium text-[hsl(var(--foreground))] transition-colors hover:border-[hsl(var(--accent))] hover:text-wc-accent sm:text-sm"
+      className="group inline-flex items-center gap-2.5 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3.5 py-2 text-sm font-medium text-[hsl(var(--foreground))] transition-colors hover:border-[hsl(var(--accent))] hover:text-wc-accent"
     >
       {comp.logo && (
-        <img
-          src={comp.logo}
-          alt={comp.shortName}
-          className="h-4 w-4 shrink-0 object-contain"
-        />
+        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/90 p-0.5 shadow-xs dark:bg-white">
+          <img
+            src={comp.logo}
+            alt={comp.shortName}
+            className="h-5 w-5 object-contain"
+          />
+        </span>
       )}
       <span>{comp.shortName}</span>
-      <ChevronRight className="h-3.5 w-3.5 text-[hsl(var(--muted-foreground))] transition-transform group-hover:translate-x-0.5 group-hover:text-wc-accent" />
+      <ChevronRight className="h-4 w-4 text-[hsl(var(--muted-foreground))] transition-transform group-hover:translate-x-0.5 group-hover:text-wc-accent" />
     </Link>
   );
 }

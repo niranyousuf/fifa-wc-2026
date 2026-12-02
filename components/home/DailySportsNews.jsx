@@ -62,8 +62,8 @@ export function DailySportsNews({ articles = [], variant = "grid" }) {
           </div>
         </div>
 
-        <div className="space-y-4">
-          {filtered.slice(0, 6).map((item) => (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {filtered.slice(0, 8).map((item) => (
             <a
               key={item.id}
               href={item.url}
