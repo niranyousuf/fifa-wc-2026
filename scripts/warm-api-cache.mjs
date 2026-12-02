@@ -169,7 +169,7 @@ async function warmClubCompetitions(apiKeys) {
         });
         const list = Array.isArray(res)
           ? res
-          : res?.matches ?? res?.response ?? [];
+          : res?.data ?? res?.matches ?? res?.response ?? [];
         if (list.length > 0) {
           activeSeason = s;
           matchesData = res;
