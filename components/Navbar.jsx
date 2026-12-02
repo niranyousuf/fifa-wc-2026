@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/navLinks";
@@ -9,30 +10,14 @@ import { cn } from "@/lib/utils";
 
 function FootballLogoIcon() {
   return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-      className="h-9 w-9 shrink-0 transition-transform duration-200 hover:scale-105"
-    >
-      <circle
-        cx="20"
-        cy="20"
-        r="17"
-        className="fill-wc-accent/15 stroke-wc-accent"
-        strokeWidth="2"
-      />
-      <polygon
-        points="20,11 28,17 25,26 15,26 12,17"
-        className="fill-wc-accent"
-      />
-      <path
-        d="M20 3v8M36 14l-8 3M30 34l-5-8M10 34l5-8M4 14l8 3"
-        className="stroke-wc-accent"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-      />
-    </svg>
+    <Image
+      src="/football-icon.png"
+      alt="Football Fiver"
+      width={36}
+      height={36}
+      className="h-9 w-9 shrink-0 rounded-lg object-cover transition-transform duration-200 hover:scale-105"
+      priority
+    />
   );
 }
 

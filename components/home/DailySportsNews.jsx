@@ -62,24 +62,26 @@ export function DailySportsNews({ articles = [], variant = "grid" }) {
           </div>
         </div>
 
-        <div className="divide-y divide-[hsl(var(--border))]/60">
-          {filtered.slice(0, 8).map((item) => (
+        <div className="space-y-4">
+          {filtered.slice(0, 6).map((item) => (
             <a
               key={item.id}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start gap-3 py-3 first:pt-1 last:pb-0"
+              className="group block overflow-hidden rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] transition-colors hover:border-[hsl(var(--accent))]"
             >
               {item.image && (
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-16 w-20 shrink-0 rounded-lg object-cover bg-[hsl(var(--muted))]"
-                />
+                <div className="aspect-video w-full overflow-hidden bg-[hsl(var(--muted))]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+                  />
+                </div>
               )}
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex items-center justify-between gap-2 text-[10px] text-[hsl(var(--muted-foreground))]">
+              <div className="space-y-1.5 p-3.5">
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[hsl(var(--muted-foreground))]">
                   <span className="font-semibold uppercase tracking-wide text-wc-accent">
                     {item.source}
                   </span>
@@ -87,7 +89,7 @@ export function DailySportsNews({ articles = [], variant = "grid" }) {
                     <span className="shrink-0">{formatNewsTime(item.publishedAt)}</span>
                   )}
                 </div>
-                <h3 className="line-clamp-2 text-sm font-medium leading-snug group-hover:text-wc-accent">
+                <h3 className="line-clamp-2 text-sm font-semibold leading-snug group-hover:text-wc-accent">
                   {item.title}
                 </h3>
                 {item.summary && (
@@ -150,7 +152,7 @@ export function DailySportsNews({ articles = [], variant = "grid" }) {
               <img
                 src={lead.image}
                 alt={lead.title}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
               />
             </div>
           )}
@@ -196,7 +198,7 @@ export function DailySportsNews({ articles = [], variant = "grid" }) {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
                   />
                 </div>
               )}

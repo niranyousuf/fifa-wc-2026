@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,12 @@ export function ViewToggle({ activeView, onChange }) {
           <span className="hidden sm:inline">{view.labelMd}</span>
         </Button>
       ))}
+      <Link
+        href="/simulator"
+        className="inline-flex h-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-[hsl(var(--muted))]"
+      >
+        Simulator
+      </Link>
     </div>
   );
 }

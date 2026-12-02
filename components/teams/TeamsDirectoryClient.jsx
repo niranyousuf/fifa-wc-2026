@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Globe2, Search, Shield } from "lucide-react";
+import { ClubFavoriteStar } from "@/components/club/ClubFavoriteStar";
 import { ClubBadge } from "@/components/home/ClubBadge";
 import { TeamSearchBar } from "@/components/TeamSearchBar";
 import { TeamsRankedList } from "@/components/TeamsRankedList";
@@ -151,7 +152,12 @@ export function TeamsDirectoryClient({
                     href={`/club/team/${club.slug}`}
                     className="group flex items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 transition-colors hover:border-[hsl(var(--accent))]"
                   >
-                    <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <ClubFavoriteStar
+                        clubSlug={club.slug}
+                        clubName={club.name}
+                        size="sm"
+                      />
                       <ClubBadge name={club.name} logo={club.logo} size="md" />
                       <span className="truncate font-medium group-hover:text-wc-accent">
                         {club.name}

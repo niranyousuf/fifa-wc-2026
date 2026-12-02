@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Trophy } from "lucide-react";
+import { ClubFavoriteStar } from "@/components/club/ClubFavoriteStar";
 import { ClubBadge } from "@/components/home/ClubBadge";
 import { LocalKickoffDate, LocalKickoffTime } from "@/components/LocalKickoffDateTime";
 import { Badge } from "@/components/ui/badge";
@@ -50,9 +51,15 @@ export function ClubTeamProfileClient({ profile }) {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-wc-accent">
                 Club Profile
               </p>
-              <h1 className="font-display text-3xl tracking-wide sm:text-4xl">
-                {profile.name}
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="font-display text-3xl tracking-wide sm:text-4xl">
+                  {profile.name}
+                </h1>
+                <ClubFavoriteStar
+                  clubSlug={profile.slug}
+                  clubName={profile.name}
+                />
+              </div>
             </div>
           </div>
 
