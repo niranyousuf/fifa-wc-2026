@@ -1,20 +1,25 @@
-import { HomeLandingClient } from "@/components/home/HomeLandingClient";
-import promoImages from "@/data/hero-promo-images.json";
-import { getHubDataSafe } from "@/lib/api";
-import { pickRandomPromoImage } from "@/lib/heroSlides";
+import { ClubFootballHub } from "@/components/home/ClubFootballHub";
+import { getAllClubCompetitionsDataSafe } from "@/lib/clubApi";
+import { getActiveMajorTournament } from "@/lib/competitions";
 
-export const revalidate = 86400;
+export const revalidate = 43200;
 
 export const metadata = {
-  title: "Home | FIFA World Cup 2026",
-  description: "Your personalized FIFA World Cup 2026 home.",
+  title: "Home | Club Football & World Cup 2026 Hub",
+  description:
+    "Top 5 European leagues, UEFA Champions League, Europa League, Conference League, and archived FIFA World Cup 2026 hub.",
 };
 
 export default async function HomePage() {
-  const { fixtures } = await getHubDataSafe();
-  const promoImage = pickRandomPromoImage(promoImages.images);
+  const { competitions, anyRateLimited } =
+    await getAllClubCompetitionsDataSafe();
+  const activeTournament = getActiveMajorTournament();
 
   return (
-    <HomeLandingClient fixtures={fixtures} promoImage={promoImage} />
+    <ClubFootballHub
+      competitions={competitions}
+      activeTournament={activeTournament}
+      anyRateLimited={anyRateLimited}
+    />
   );
 }

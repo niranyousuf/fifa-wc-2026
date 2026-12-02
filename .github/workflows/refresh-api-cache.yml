@@ -2,8 +2,8 @@ name: Refresh API cache
 
 on:
   schedule:
-    # Every 6 hours (UTC) — push triggers a new Vercel production deploy.
-    - cron: "0 */6 * * *"
+    # Every 12 hours (UTC) — push triggers a new Vercel production deploy.
+    - cron: "0 */12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,32 +37,32 @@ jobs:
         shell: bash
         env:
           SECRET_KEY: ${{ secrets.ZAFRONIX_API_KEY }}
+          SECRET_KEYS: ${{ secrets.ZAFRONIX_API_KEYS }}
           VAR_KEY: ${{ vars.ZAFRONIX_API_KEY }}
           WC_YEAR: "2026"
+          CLUB_SEASON: "2026"
         run: |
           set -euo pipefail
           export ZAFRONIX_API_KEY="$SECRET_KEY"
+          export ZAFRONIX_API_KEYS="$SECRET_KEYS"
 
           if [[ -z "$ZAFRONIX_API_KEY" && -n "$VAR_KEY" ]]; then
             echo "::warning::Using Actions *Variables* for ZAFRONIX_API_KEY. Move it to Repository *secrets* (public repos expose Variables)."
             export ZAFRONIX_API_KEY="$VAR_KEY"
           fi
 
-          if [[ -z "$ZAFRONIX_API_KEY" ]]; then
-            echo "::error::Add one repository secret: ZAFRONIX_API_KEY"
-            echo "::error::Settings → Secrets and variables → Actions → Secrets tab → Repository secrets → New repository secret"
-            echo "::error::Vercel env vars do not sync to GitHub automatically."
-            exit 1
+          if [[ -z "$ZAFRONIX_API_KEY" && -z "$ZAFRONIX_API_KEYS" ]]; then
+            echo "::warning::ZAFRONIX_API_KEY is not configured; skipping cache refresh."
+            exit 0
           fi
 
-          echo "Zafronix key resolved for CI (length ${#ZAFRONIX_API_KEY})."
-          npm run cache:warm
+          npm run cache:warm:build
 
       - name: Commit and push cache (deploy via Vercel)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/api-cache/teams data/api-cache/standings data/api-cache/matches
+          git add data/api-cache/clubs data/api-cache/teams data/api-cache/standings data/api-cache/matches
           if git diff --staged --quiet; then
             echo "Cache unchanged — no commit needed."
             exit 0
