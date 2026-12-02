@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Calendar, Globe2, Trophy, Tv } from "lucide-react";
+import { Award, Calendar, Globe2, Trophy, Tv } from "lucide-react";
+import { ClubBadge } from "@/components/home/ClubBadge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   LocalKickoffDate,
@@ -93,6 +94,10 @@ export function ClubFootballHub({
     () => competitions.filter((c) => c.category === "top5"),
     [competitions],
   );
+  const cupComps = useMemo(
+    () => competitions.filter((c) => c.category === "cups"),
+    [competitions],
+  );
 
   return (
     <div className="space-y-8">
@@ -159,6 +164,23 @@ export function ClubFootballHub({
               ))}
             </div>
           </div>
+
+          <div className="border-t border-[hsl(var(--border))]/60 pt-3 space-y-2">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+              <Award className="h-3.5 w-3.5 text-wc-accent" />
+              Domestic Cups (Top 5 Countries)
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {cupComps.map((comp) => (
+                <CompetitionPill
+                  key={comp.id}
+                  comp={comp}
+                  active={comp.id === activeComp?.id}
+                  onSelect={() => handleSelectComp(comp)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
 
         {activeComp && (
@@ -205,6 +227,7 @@ export function ClubFootballHub({
 
             {activeTab === "fixtures" && (
               <ClubFixturesGrid
+                compId={activeComp.id}
                 fixtures={upcomingFixtures}
                 emptyMessage={`No upcoming fixtures cached for ${activeComp.name} yet.`}
               />
@@ -212,6 +235,7 @@ export function ClubFootballHub({
 
             {activeTab === "results" && (
               <ClubFixturesGrid
+                compId={activeComp.id}
                 fixtures={finishedFixtures.slice(0, 30)}
                 emptyMessage={`No finished results cached for ${activeComp.name} yet.`}
               />
@@ -317,15 +341,11 @@ function CompetitionPill({ comp, active, onSelect }) {
   );
 }
 
-function ClubFixturesGrid({ fixtures, emptyMessage }) {
+function ClubFixturesGrid({ compId, fixtures, emptyMessage }) {
   if (!fixtures.length) {
     return (
       <div className="rounded-xl border border-dashed border-[hsl(var(--border))] p-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
         <p>{emptyMessage}</p>
-        <p className="mt-2 text-xs">
-          Ensure <code className="rounded bg-[hsl(var(--muted))] px-1.5 py-0.5">ZAFRONIX_API_KEY</code> is set and run{" "}
-          <code className="rounded bg-[hsl(var(--muted))] px-1.5 py-0.5">npm run cache:warm</code>.
-        </p>
       </div>
     );
   }
@@ -336,11 +356,13 @@ function ClubFixturesGrid({ fixtures, emptyMessage }) {
         const finished = fixture.fixture?.status?.short === "FT";
         const isLive = fixture.fixture?.status?.short === "LIVE";
         const kickoff = fixture.fixture?.date;
+        const matchHref = `/club/match/${compId}/${encodeURIComponent(fixture.fixture?.id ?? "")}`;
 
         return (
-          <div
+          <Link
             key={fixture.fixture?.id ?? `${fixture.teams?.home?.name}-${idx}`}
-            className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4"
+            href={matchHref}
+            className="block rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 transition-colors hover:border-[hsl(var(--accent))]"
           >
             <div className="mb-3 flex items-center justify-between gap-2 text-xs text-[hsl(var(--muted-foreground))]">
               <span className="truncate">{fixture.league?.round}</span>
@@ -392,7 +414,7 @@ function ClubFixturesGrid({ fixtures, emptyMessage }) {
                 />
               </div>
             </div>
-          </div>
+          </Link>
         );
       })}
     </div>
@@ -446,14 +468,17 @@ function ClubStandingsView({ standings, compName }) {
                       {row.rank}
                     </td>
                     <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-2.5">
+                      <Link
+                        href={`/club/team/${row.team.id}`}
+                        className="flex items-center gap-2.5 hover:text-wc-accent"
+                      >
                         <ClubBadge
                           name={row.team.name}
                           logo={row.team.logo}
                           size="sm"
                         />
                         <span className="font-medium">{row.team.name}</span>
-                      </div>
+                      </Link>
                     </td>
                     <td className="px-2 py-2.5 text-center tabular-nums">{row.all.played}</td>
                     <td className="px-2 py-2.5 text-center tabular-nums">{row.all.win}</td>
@@ -475,69 +500,5 @@ function ClubStandingsView({ standings, compName }) {
         </Card>
       ))}
     </div>
-  );
-}
-
-const BADGE_PALETTES = [
-  "bg-rose-500/20 text-rose-300 border-rose-500/40",
-  "bg-sky-500/20 text-sky-300 border-sky-500/40",
-  "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-  "bg-amber-500/20 text-amber-300 border-amber-500/40",
-  "bg-violet-500/20 text-violet-300 border-violet-500/40",
-  "bg-indigo-500/20 text-indigo-300 border-indigo-500/40",
-  "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
-  "bg-orange-500/20 text-orange-300 border-orange-500/40",
-];
-
-function clubMonogram(name = "") {
-  const words = name
-    .replace(/\b(FC|CF|AC|SC|AS|SS|US|CD|UD|RC|SV|VfB|VfL|RB|1\.|BSC)\b/gi, "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length >= 2) {
-    return `${words[0][0]}${words[1][0]}`.toUpperCase();
-  }
-  const clean = (words[0] || name || "?").replace(/[^a-zA-Z0-9]/g, "");
-  return clean.slice(0, 3).toUpperCase() || "?";
-}
-
-function clubPalette(name = "") {
-  let hash = 0;
-  for (let i = 0; i < name.length; i += 1) {
-    hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-  }
-  return BADGE_PALETTES[hash % BADGE_PALETTES.length];
-}
-
-function ClubBadge({ name, logo, size = "md" }) {
-  const [failed, setFailed] = useState(false);
-  const dim = size === "sm" ? "h-5 w-5 text-[9px]" : "h-6 w-6 text-[10px]";
-
-  if (logo && !failed) {
-    return (
-      <img
-        src={logo}
-        alt={name || "Club"}
-        onError={() => setFailed(true)}
-        className={cn(
-          size === "sm" ? "h-5 w-5" : "h-6 w-6",
-          "shrink-0 object-contain",
-        )}
-      />
-    );
-  }
-
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full border font-bold tracking-tight",
-        dim,
-        clubPalette(name),
-      )}
-    >
-      {clubMonogram(name)}
-    </span>
   );
 }
