@@ -19,7 +19,7 @@ function formatNewsTime(isoString) {
   });
 }
 
-export function DailySportsNews({ articles = [] }) {
+export function DailySportsNews({ articles = [], variant = "grid" }) {
   const [sourceFilter, setSourceFilter] = useState("All");
 
   const filtered = useMemo(() => {
@@ -28,6 +28,80 @@ export function DailySportsNews({ articles = [] }) {
   }, [articles, sourceFilter]);
 
   if (!articles.length) return null;
+
+  if (variant === "sidebar") {
+    return (
+      <aside className="space-y-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5">
+        <div className="space-y-3">
+          <div>
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-wc-accent">
+              <Newspaper className="h-3.5 w-3.5" />
+              Daily Briefing
+            </p>
+            <h2 className="font-display text-2xl tracking-wide">
+              Sports News
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {SOURCES.map((src) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setSourceFilter(src)}
+                className={cn(
+                  "rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors",
+                  sourceFilter === src
+                    ? "border-[hsl(var(--accent))] bg-[hsl(var(--accent))] text-[hsl(var(--accent-foreground))]"
+                    : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]",
+                )}
+              >
+                {src}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="divide-y divide-[hsl(var(--border))]/60">
+          {filtered.slice(0, 8).map((item) => (
+            <a
+              key={item.id}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-3 py-3 first:pt-1 last:pb-0"
+            >
+              {item.image && (
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-16 w-20 shrink-0 rounded-lg object-cover bg-[hsl(var(--muted))]"
+                />
+              )}
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-center justify-between gap-2 text-[10px] text-[hsl(var(--muted-foreground))]">
+                  <span className="font-semibold uppercase tracking-wide text-wc-accent">
+                    {item.source}
+                  </span>
+                  {item.publishedAt && (
+                    <span className="shrink-0">{formatNewsTime(item.publishedAt)}</span>
+                  )}
+                </div>
+                <h3 className="line-clamp-2 text-sm font-medium leading-snug group-hover:text-wc-accent">
+                  {item.title}
+                </h3>
+                {item.summary && (
+                  <p className="line-clamp-2 text-xs text-[hsl(var(--muted-foreground))]">
+                    {item.summary}
+                  </p>
+                )}
+              </div>
+            </a>
+          ))}
+        </div>
+      </aside>
+    );
+  }
 
   const lead = filtered[0] ?? null;
   const rest = filtered.slice(1, 7);

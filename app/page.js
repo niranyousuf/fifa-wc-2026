@@ -1,3 +1,4 @@
+import { BreakingNewsSlider } from "@/components/home/BreakingNewsSlider";
 import { ClubFootballHub } from "@/components/home/ClubFootballHub";
 import { DailySportsNews } from "@/components/home/DailySportsNews";
 import { getAllClubCompetitionsDataSafe } from "@/lib/clubApi";
@@ -20,13 +21,21 @@ export default async function HomePage() {
   const activeTournament = getActiveMajorTournament();
 
   return (
-    <div className="space-y-12">
-      <ClubFootballHub
-        competitions={competitions}
-        activeTournament={activeTournament}
-        anyRateLimited={anyRateLimited}
-      />
-      <DailySportsNews articles={news} />
+    <div className="space-y-8">
+      <BreakingNewsSlider articles={news} />
+
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start xl:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="min-w-0">
+          <ClubFootballHub
+            competitions={competitions}
+            activeTournament={activeTournament}
+            anyRateLimited={anyRateLimited}
+          />
+        </div>
+        <div className="lg:sticky lg:top-24">
+          <DailySportsNews articles={news} variant="sidebar" />
+        </div>
+      </div>
     </div>
   );
 }

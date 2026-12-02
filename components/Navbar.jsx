@@ -2,13 +2,41 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/navLinks";
 import { cn } from "@/lib/utils";
 
-function NavLink({ href, label, onNavigate }) {
+function FootballLogoIcon() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+      className="h-9 w-9 shrink-0 transition-transform duration-200 hover:scale-105"
+    >
+      <circle
+        cx="20"
+        cy="20"
+        r="17"
+        className="fill-wc-accent/15 stroke-wc-accent"
+        strokeWidth="2"
+      />
+      <polygon
+        points="20,11 28,17 25,26 15,26 12,17"
+        className="fill-wc-accent"
+      />
+      <path
+        d="M20 3v8M36 14l-8 3M30 34l-5-8M10 34l5-8M4 14l8 3"
+        className="stroke-wc-accent"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function NavLink({ href, label, onNavigate, mobile = false }) {
   const pathname = usePathname();
   const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -17,13 +45,23 @@ function NavLink({ href, label, onNavigate }) {
       href={href}
       onClick={onNavigate}
       className={cn(
-        "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+        "group relative inline-flex w-fit items-center py-1 text-sm font-medium transition-colors",
+        mobile ? "px-1 py-2" : "px-2.5",
         active
-          ? "bg-[hsl(var(--accent))] text-[hsl(var(--accent-foreground))]"
-          : "text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]",
+          ? "text-[hsl(var(--foreground))]"
+          : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]",
       )}
     >
-      {label}
+      <span className="relative inline-block pb-[2px]">
+        {label}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute bottom-0 left-0 h-[2px] w-full origin-left rounded-full bg-wc-accent transition-transform duration-200 ease-out",
+            active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+          )}
+        />
+      </span>
     </Link>
   );
 }
@@ -55,24 +93,15 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex min-w-0 shrink-0 items-center gap-2"
+            className="flex shrink-0 items-center"
+            aria-label="Home"
             onClick={closeMenu}
           >
-            <Image
-              src="/wc-2026-logo.png"
-              alt="FIFA World Cup 2026"
-              width={32}
-              height={44}
-              className="h-9 w-auto shrink-0 object-contain sm:h-10"
-              priority
-            />
-            <span className="truncate font-display text-xl tracking-wide sm:text-2xl">
-              WC 2026
-            </span>
+            <FootballLogoIcon />
           </Link>
 
           <nav
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-3 md:flex"
             aria-label="Main navigation"
           >
             {NAV_LINKS.map((link) => (
@@ -110,6 +139,7 @@ export function Navbar() {
                   href={link.href}
                   label={link.label}
                   onNavigate={closeMenu}
+                  mobile
                 />
               ))}
             </nav>
