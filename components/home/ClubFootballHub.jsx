@@ -29,7 +29,6 @@ export function ClubFootballHub({
   }, [competitions]);
 
   const [selectedCompId, setSelectedCompId] = useState(defaultCompId);
-  const [activeTab, setActiveTab] = useState("fixtures");
 
   const activeComp = useMemo(
     () =>
@@ -37,15 +36,6 @@ export function ClubFootballHub({
       competitions[0] ??
       null,
     [competitions, selectedCompId],
-  );
-
-  const uefaComps = useMemo(
-    () => competitions.filter((c) => c.category === "uefa"),
-    [competitions],
-  );
-  const top5Comps = useMemo(
-    () => competitions.filter((c) => c.category === "top5"),
-    [competitions],
   );
 
   const upcomingFixtures = useMemo(() => {
@@ -65,6 +55,44 @@ export function ClubFootballHub({
         String(b.fixture?.date ?? "").localeCompare(String(a.fixture?.date ?? "")),
       );
   }, [activeComp]);
+
+  const [activeTab, setActiveTab] = useState(() => {
+    const initial =
+      competitions.find((c) => c.id === defaultCompId) ?? competitions[0];
+    const hasUpcoming = initial?.fixtures?.some(
+      (f) => f.fixture?.status?.short !== "FT",
+    );
+    if (hasUpcoming) return "fixtures";
+    const hasResults = initial?.fixtures?.some(
+      (f) => f.fixture?.status?.short === "FT",
+    );
+    if (hasResults) return "results";
+    return "standings";
+  });
+
+  function handleSelectComp(comp) {
+    setSelectedCompId(comp.id);
+    const hasUpcoming = comp.fixtures?.some(
+      (f) => f.fixture?.status?.short !== "FT",
+    );
+    const hasResults = comp.fixtures?.some(
+      (f) => f.fixture?.status?.short === "FT",
+    );
+    if (activeTab === "fixtures" && !hasUpcoming) {
+      setActiveTab(hasResults ? "results" : "standings");
+    } else if (activeTab === "results" && !hasResults) {
+      setActiveTab(hasUpcoming ? "fixtures" : "standings");
+    }
+  }
+
+  const uefaComps = useMemo(
+    () => competitions.filter((c) => c.category === "uefa"),
+    [competitions],
+  );
+  const top5Comps = useMemo(
+    () => competitions.filter((c) => c.category === "top5"),
+    [competitions],
+  );
 
   return (
     <div className="space-y-8">
@@ -109,7 +137,7 @@ export function ClubFootballHub({
                   key={comp.id}
                   comp={comp}
                   active={comp.id === activeComp?.id}
-                  onSelect={() => setSelectedCompId(comp.id)}
+                  onSelect={() => handleSelectComp(comp)}
                 />
               ))}
             </div>
@@ -126,7 +154,7 @@ export function ClubFootballHub({
                   key={comp.id}
                   comp={comp}
                   active={comp.id === activeComp?.id}
-                  onSelect={() => setSelectedCompId(comp.id)}
+                  onSelect={() => handleSelectComp(comp)}
                 />
               ))}
             </div>
@@ -331,13 +359,10 @@ function ClubFixturesGrid({ fixtures, emptyMessage }) {
 
             <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
               <div className="flex min-w-0 items-center gap-2">
-                {fixture.teams?.home?.logo && (
-                  <img
-                    src={fixture.teams.home.logo}
-                    alt={fixture.teams.home.name}
-                    className="h-6 w-6 shrink-0 object-contain"
-                  />
-                )}
+                <ClubBadge
+                  name={fixture.teams?.home?.name}
+                  logo={fixture.teams?.home?.logo}
+                />
                 <span className="truncate text-sm font-medium">
                   {fixture.teams?.home?.name}
                 </span>
@@ -361,13 +386,10 @@ function ClubFixturesGrid({ fixtures, emptyMessage }) {
                 <span className="truncate text-right text-sm font-medium">
                   {fixture.teams?.away?.name}
                 </span>
-                {fixture.teams?.away?.logo && (
-                  <img
-                    src={fixture.teams.away.logo}
-                    alt={fixture.teams.away.name}
-                    className="h-6 w-6 shrink-0 object-contain"
-                  />
-                )}
+                <ClubBadge
+                  name={fixture.teams?.away?.name}
+                  logo={fixture.teams?.away?.logo}
+                />
               </div>
             </div>
           </div>
@@ -425,13 +447,11 @@ function ClubStandingsView({ standings, compName }) {
                     </td>
                     <td className="px-3 py-2.5">
                       <div className="flex items-center gap-2.5">
-                        {row.team.logo && (
-                          <img
-                            src={row.team.logo}
-                            alt={row.team.name}
-                            className="h-5 w-5 shrink-0 object-contain"
-                          />
-                        )}
+                        <ClubBadge
+                          name={row.team.name}
+                          logo={row.team.logo}
+                          size="sm"
+                        />
                         <span className="font-medium">{row.team.name}</span>
                       </div>
                     </td>
@@ -455,5 +475,69 @@ function ClubStandingsView({ standings, compName }) {
         </Card>
       ))}
     </div>
+  );
+}
+
+const BADGE_PALETTES = [
+  "bg-rose-500/20 text-rose-300 border-rose-500/40",
+  "bg-sky-500/20 text-sky-300 border-sky-500/40",
+  "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+  "bg-amber-500/20 text-amber-300 border-amber-500/40",
+  "bg-violet-500/20 text-violet-300 border-violet-500/40",
+  "bg-indigo-500/20 text-indigo-300 border-indigo-500/40",
+  "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+  "bg-orange-500/20 text-orange-300 border-orange-500/40",
+];
+
+function clubMonogram(name = "") {
+  const words = name
+    .replace(/\b(FC|CF|AC|SC|AS|SS|US|CD|UD|RC|SV|VfB|VfL|RB|1\.|BSC)\b/gi, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length >= 2) {
+    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  }
+  const clean = (words[0] || name || "?").replace(/[^a-zA-Z0-9]/g, "");
+  return clean.slice(0, 3).toUpperCase() || "?";
+}
+
+function clubPalette(name = "") {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  }
+  return BADGE_PALETTES[hash % BADGE_PALETTES.length];
+}
+
+function ClubBadge({ name, logo, size = "md" }) {
+  const [failed, setFailed] = useState(false);
+  const dim = size === "sm" ? "h-5 w-5 text-[9px]" : "h-6 w-6 text-[10px]";
+
+  if (logo && !failed) {
+    return (
+      <img
+        src={logo}
+        alt={name || "Club"}
+        onError={() => setFailed(true)}
+        className={cn(
+          size === "sm" ? "h-5 w-5" : "h-6 w-6",
+          "shrink-0 object-contain",
+        )}
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-full border font-bold tracking-tight",
+        dim,
+        clubPalette(name),
+      )}
+    >
+      {clubMonogram(name)}
+    </span>
   );
 }
