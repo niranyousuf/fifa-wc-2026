@@ -37,21 +37,19 @@ jobs:
         shell: bash
         env:
           SECRET_KEY: ${{ secrets.ZAFRONIX_API_KEY }}
-          SECRET_KEYS: ${{ secrets.ZAFRONIX_API_KEYS }}
           VAR_KEY: ${{ vars.ZAFRONIX_API_KEY }}
           WC_YEAR: "2026"
           CLUB_SEASON: "2026"
         run: |
           set -euo pipefail
           export ZAFRONIX_API_KEY="$SECRET_KEY"
-          export ZAFRONIX_API_KEYS="$SECRET_KEYS"
 
           if [[ -z "$ZAFRONIX_API_KEY" && -n "$VAR_KEY" ]]; then
             echo "::warning::Using Actions *Variables* for ZAFRONIX_API_KEY. Move it to Repository *secrets* (public repos expose Variables)."
             export ZAFRONIX_API_KEY="$VAR_KEY"
           fi
 
-          if [[ -z "$ZAFRONIX_API_KEY" && -z "$ZAFRONIX_API_KEYS" ]]; then
+          if [[ -z "$ZAFRONIX_API_KEY" ]]; then
             echo "::warning::ZAFRONIX_API_KEY is not configured; skipping cache refresh."
             exit 0
           fi
